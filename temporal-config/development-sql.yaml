@@ -1,0 +1,15 @@
+# Dynamic config for Temporal server in local/dev SQL mode.
+# Enables search attribute visibility and bumps default limits so
+# the single-node dev setup doesn't throttle our pipeline runs.
+
+system.forceSearchAttributesCacheRefreshOnRead:
+  - value: true
+    constraints: {}
+
+limit.maxIDLength:
+  - value: 255
+    constraints: {}
+
+frontend.enableClientVersionCheck:
+  - value: false
+    constraints: {}
